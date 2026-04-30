@@ -1,5 +1,10 @@
 import { Request, Response } from "express";
-import { createProfile, getProfiles } from "../services/profile.service";
+
+import {
+  createProfile,
+  getProfiles,
+  getProfileById
+} from "../services/profile.service";
 
 export const createProfileHandler = async (req: Request, res: Response) => {
   try {
@@ -45,6 +50,33 @@ export const getProfilesHandler = async (req: Request, res: Response) => {
   } catch (error: any) {
     res.status(500).json({
       message: "Error retrieving profiles",
+      error: error.message
+    });
+  }
+};
+
+export const getProfileByIdHandler = async (
+  req: Request<{ id: string }>,
+  res: Response
+) => {
+  try {
+    const { id } = req.params;
+
+    const profile = await getProfileById(id);
+
+    if (!profile) {
+      return res.status(404).json({
+        message: "Profile not found"
+      });
+    }
+
+    res.status(200).json({
+      message: "Profile retrieved successfully",
+      data: profile
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      message: "Error retrieving profile",
       error: error.message
     });
   }

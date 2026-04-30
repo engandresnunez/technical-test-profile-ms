@@ -12,3 +12,8 @@ export const createProfile = async (data: Partial<IProfile>) => {
 export const getProfiles = async () => {
   return await Profile.find({ isActive: true }).sort({ createdAt: -1 });
 };
+
+
+export const getProfileById = async (id: string) => {
+  return await Profile.findOne({ _id: id, isActive: true });
+};
