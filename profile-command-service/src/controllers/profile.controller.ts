@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-
+import { isValidObjectId } from "../utils/validators";
 import {
   createProfile,
   getProfiles,
@@ -61,6 +61,12 @@ export const getProfileByIdHandler = async (
 ) => {
   try {
     const { id } = req.params;
+
+    if (!isValidObjectId(id)) {
+  return res.status(400).json({
+    message: "Invalid profile ID format"
+  });
+}
 
     const profile = await getProfileById(id);
 
