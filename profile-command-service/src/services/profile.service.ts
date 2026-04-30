@@ -8,3 +8,7 @@ export const createProfile = async (data: Partial<IProfile>) => {
     throw error;
   }
 };
+
+export const getProfiles = async () => {
+  return await Profile.find({ isActive: true }).sort({ createdAt: -1 });
+};

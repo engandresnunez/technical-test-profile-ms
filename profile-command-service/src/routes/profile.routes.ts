@@ -1,8 +1,9 @@
 import { Router } from "express";
-import { createProfileHandler } from "../controllers/profile.controller";
+import {createProfileHandler, getProfilesHandler} from "../controllers/profile.controller";
 
 const router = Router();
 
 router.post("/create-profile", createProfileHandler);
+router.get("/profiles", getProfilesHandler);
 
 export default router;
