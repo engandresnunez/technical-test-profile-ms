@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import cors from "cors";
 import helmet from "helmet";
 import { connectDB } from "./config/db";
+import profileRoutes from "./routes/profile.routes";
 
 dotenv.config();
 
@@ -12,8 +13,11 @@ app.use(express.json());
 app.use(cors());
 app.use(helmet());
 
-// 👉 conectar a Mongo
+// Database connection
 connectDB();
+
+// Profile routes
+app.use("/api", profileRoutes);
 
 app.get("/health", (req, res) => {
   res.status(200).json({
