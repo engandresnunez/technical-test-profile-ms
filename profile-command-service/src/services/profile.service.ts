@@ -17,3 +17,12 @@ export const getProfiles = async () => {
 export const getProfileById = async (id: string) => {
   return await Profile.findOne({ _id: id, isActive: true });
 };
+
+
+export const updateProfileById = async (id: string, data: Partial<IProfile>) => {
+  return await Profile.findOneAndUpdate(
+    { _id: id, isActive: true },
+    data,
+    { new: true, runValidators: true }
+  );
+};

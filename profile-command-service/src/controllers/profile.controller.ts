@@ -3,8 +3,11 @@ import { isValidObjectId } from "../utils/validators";
 import {
   createProfile,
   getProfiles,
-  getProfileById
+  getProfileById,
+  updateProfileById
 } from "../services/profile.service";
+
+
 
 export const createProfileHandler = async (req: Request, res: Response) => {
   try {
@@ -83,6 +86,45 @@ export const getProfileByIdHandler = async (
   } catch (error: any) {
     res.status(500).json({
       message: "Error retrieving profile",
+      error: error.message
+    });
+  }
+};
+
+export const updateProfileByIdHandler = async (
+  req: Request<{ id: string }>,
+  res: Response
+) => {
+  try {
+    const { id } = req.params;
+
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({
+        message: "Invalid profile ID format"
+      });
+    }
+
+    const profile = await updateProfileById(id, req.body);
+
+    if (!profile) {
+      return res.status(404).json({
+        message: "Profile not found"
+      });
+    }
+
+    res.status(200).json({
+      message: "Profile updated successfully",
+      data: profile
+    });
+  } catch (error: any) {
+    if (error.code === 11000) {
+      return res.status(400).json({
+        message: "Email already exists"
+      });
+    }
+
+    res.status(500).json({
+      message: "Error updating profile",
       error: error.message
     });
   }
