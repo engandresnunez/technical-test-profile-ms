@@ -26,3 +26,11 @@ export const updateProfileById = async (id: string, data: Partial<IProfile>) => 
     { new: true, runValidators: true }
   );
 };
+
+export const deleteProfileById = async (id: string) => {
+  return await Profile.findOneAndUpdate(
+    { _id: id, isActive: true },
+    { isActive: false },
+    { new: true }
+  );
+};

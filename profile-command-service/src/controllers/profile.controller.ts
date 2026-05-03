@@ -4,7 +4,8 @@ import {
   createProfile,
   getProfiles,
   getProfileById,
-  updateProfileById
+  updateProfileById,
+  deleteProfileById
 } from "../services/profile.service";
 
 
@@ -125,6 +126,38 @@ export const updateProfileByIdHandler = async (
 
     res.status(500).json({
       message: "Error updating profile",
+      error: error.message
+    });
+  }
+};
+
+export const deleteProfileByIdHandler = async (
+  req: Request<{ id: string }>,
+  res: Response
+) => {
+  try {
+    const { id } = req.params;
+
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({
+        message: "Invalid profile ID format"
+      });
+    }
+
+    const profile = await deleteProfileById(id);
+
+    if (!profile) {
+      return res.status(404).json({
+        message: "Profile not found"
+      });
+    }
+
+    res.status(200).json({
+      message: "Profile deleted successfully"
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      message: "Error deleting profile",
       error: error.message
     });
   }
