@@ -7,7 +7,12 @@ import {
   deleteProfileByIdHandler
 } from "../controllers/profile.controller";
 
+import { authMiddleware } from "../middlewares/auth.middleware";
+
+
 const router = Router();
+
+router.use(authMiddleware); // Proteccion de rutas
 
 router.post("/create-profile", createProfileHandler);
 router.get("/profiles", getProfilesHandler);

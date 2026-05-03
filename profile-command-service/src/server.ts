@@ -5,6 +5,8 @@ import helmet from "helmet";
 import { connectDB } from "./config/db";
 import profileRoutes from "./routes/profile.routes";
 
+import authRoutes from "./routes/auth.routes";
+
 dotenv.config();
 
 const app = express();
@@ -18,6 +20,9 @@ connectDB();
 
 // Profile routes
 app.use("/api", profileRoutes);
+
+// Auth routes
+app.use("/api", authRoutes);
 
 app.get("/health", (req, res) => {
   res.status(200).json({
