@@ -18,11 +18,11 @@ app.use(helmet());
 // Database connection
 connectDB();
 
-// Profile routes
-app.use("/api", profileRoutes);
-
 // Auth routes
 app.use("/api", authRoutes);
+
+// Profile routes
+app.use("/api", profileRoutes);
 
 app.get("/health", (req, res) => {
   res.status(200).json({
