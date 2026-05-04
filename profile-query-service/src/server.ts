@@ -4,17 +4,20 @@ import cors from "cors";
 import helmet from "helmet";
 import { connectDB } from "./config/db";
 import profileRoutes from "./routes/profile.routes";
+import internalRoutes from "./routes/internal.routes";
 
 dotenv.config();
 
 const app = express();
 
-app.use("/api", profileRoutes);
 app.use(express.json());
 app.use(cors());
 app.use(helmet());
 
 connectDB();
+
+app.use("/api", profileRoutes);
+app.use("/api", internalRoutes);
 
 app.get("/health", (req, res) => {
   res.status(200).json({
