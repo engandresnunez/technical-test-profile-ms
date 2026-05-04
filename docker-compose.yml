@@ -1,0 +1,39 @@
+services:
+  mongodb-test:
+    image: mongo:6
+    container_name: mongodb-test
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin
+
+  profile-query-service:
+    build: ./profile-query-service
+    container_name: profile-query-service
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      MONGO_URI: mongodb://admin:admin@mongodb-test:27017/profile-db?authSource=admin
+      JWT_SECRET: profile_service_secret_key
+      API_KEY: profile-public-key
+      API_SECRET: profile-private-secret
+    depends_on:
+      - mongodb-test
+
+  profile-command-service:
+    build: ./profile-command-service
+    container_name: profile-command-service
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      MONGO_URI: mongodb://admin:admin@mongodb-test:27017/profile-db?authSource=admin
+      JWT_SECRET: profile_service_secret_key
+      API_KEY: profile-public-key
+      API_SECRET: profile-private-secret
+      QUERY_SERVICE_URL: http://profile-query-service:3001/api
+    depends_on:
+      - mongodb-test
+      - profile-query-service
