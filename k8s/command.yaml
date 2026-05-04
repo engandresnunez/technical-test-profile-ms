@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: profile-command
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: profile-command
+  template:
+    metadata:
+      labels:
+        app: profile-command
+    spec:
+      containers:
+        - name: profile-command
+          image: profile-command-service:1.0
+          ports:
+            - containerPort: 3000
+          env:
+            - name: PORT
+              value: "3000"
+            - name: MONGO_URI
+              value: mongodb://mongodb:27017/profile-db
+            - name: JWT_SECRET
+              value: profile_service_secret_key
+            - name: API_KEY
+              value: profile-public-key
+            - name: API_SECRET
+              value: profile-private-secret
+            - name: QUERY_SERVICE_URL
+              value: http://profile-query:3001/api
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: profile-command
+spec:
+  type: NodePort
+  selector:
+    app: profile-command
+  ports:
+    - port: 3000
+      targetPort: 3000
+      nodePort: 30000
