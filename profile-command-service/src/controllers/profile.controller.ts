@@ -7,7 +7,7 @@ import {
   updateProfileById,
   deleteProfileById
 } from "../services/profile.service";
-
+import { notifyQueryService } from "../utils/queryServiceClient";
 
 
 export const createProfileHandler = async (req: Request, res: Response) => {
@@ -22,6 +22,9 @@ export const createProfileHandler = async (req: Request, res: Response) => {
     }
 
     const profile = await createProfile(req.body);
+    
+   // Notificación a Query
+    await notifyQueryService("PROFILE_CREATED", profile.id);
 
     res.status(201).json({
       message: "Profile created successfully",
@@ -113,6 +116,9 @@ export const updateProfileByIdHandler = async (
       });
     }
 
+    // Notificación a Query
+    await notifyQueryService("PROFILE_UPDATED", profile.id);
+
     res.status(200).json({
       message: "Profile updated successfully",
       data: profile
@@ -151,6 +157,9 @@ export const deleteProfileByIdHandler = async (
         message: "Profile not found"
       });
     }
+
+    // Notificación a Query
+    await notifyQueryService("PROFILE_DELETED", profile.id);
 
     res.status(200).json({
       message: "Profile deleted successfully"
